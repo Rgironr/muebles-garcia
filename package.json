@@ -10,6 +10,7 @@
     "fotos": "node scripts/marca-de-agua.mjs"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
     "astro": "^5.18.2"
   },
   "engines": {

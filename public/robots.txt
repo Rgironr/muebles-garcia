@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mueblesgarcia.com.mx/sitemap-index.xml

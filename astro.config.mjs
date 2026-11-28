@@ -1,6 +1,8 @@
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 
-// Cambiar por el dominio definitivo cuando exista (sirve para Open Graph y SEO).
+// Dominio definitivo: sirve para Open Graph, la dirección canónica y el mapa del sitio.
 export default defineConfig({
-  site: 'https://muebles-garcia.pages.dev',
+  site: 'https://mueblesgarcia.com.mx',
+  integrations: [sitemap()],
 });

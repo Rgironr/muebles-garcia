@@ -5,3 +5,7 @@
 
 /img/*
   Cache-Control: public, max-age=3600
+
+# La copia en muebles-garcia.pages.dev no se indexa: Google solo debe mostrar mueblesgarcia.com.mx
+https://muebles-garcia.pages.dev/*
+  X-Robots-Tag: noindex
