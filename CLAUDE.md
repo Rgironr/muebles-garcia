@@ -49,7 +49,7 @@ Prioridad: **bajo costo, rápido, fácil de mantener para Rafael.**
 | Imágenes | Originales en `privado/fotos-originales/<codigo>/` (fuera de Git). `npm run fotos` (`scripts/marca-de-agua.mjs`) les pone el logotipo como marca de agua y las guarda optimizadas (WebP, ≤ 200 KB) en `public/img/productos/<codigo-en-minúsculas>/` | Carga rápida en celular; las fotos publicadas siempre llevan la marca |
 | Hospedaje | **Cloudflare Pages (plan gratuito)** — ✅ publicado en https://muebles-garcia.pages.dev (preset Astro, build `npm run build`, salida `dist`) | Despliegue automático al subir cambios a GitHub; CDN global, HTTPS incluido |
 | Control de versiones | Git + GitHub: https://github.com/Rgironr/muebles-garcia (público, rama `main`) | Historial de cambios y respaldo |
-| Dominio | **mueblesgarcia.com.mx** — ✅ comprado y conectado a Cloudflare Pages (2026-11-28), también `www.`. `site` en `astro.config.mjs` usa este dominio; `muebles-garcia.pages.dev` sigue funcionando | `.com.mx`: confianza local. Registrado en Cloudflare Registrar (renueva el 29-oct-2027); zona activa en Cloudflare, plan Free |
+| Dominio | **mueblesgarcia.com.mx** — ✅ comprado y conectado a Cloudflare Pages (2026-11-28), también `www.`. `site` en `astro.config.mjs` usa este dominio; `muebles-garcia.pages.dev` redirige (301) al dominio | `.com.mx`: confianza local. Registrado en Cloudflare Registrar (renueva el 29-oct-2027); zona activa en Cloudflare, plan Free |
 
 ### Límites del plan gratuito de Cloudflare Pages a considerar
 - 500 compilaciones (builds) por mes → agrupar cambios menores cuando sea posible.
@@ -161,3 +161,4 @@ Reglas:
 | 2026-11-05 | Aviso del Buen Fin en inicio (`public/img/promos/`, sin marca de agua porque no es foto de producto), que se oculta solo el 18 de noviembre de 2026. Usar el logo requiere que el negocio esté registrado en elbuenfin.org. |
 | 2026-11-18 | Se quita el aviso del Buen Fin de inicio (sección, estilos e imagen). |
 | 2026-11-28 | Dominio **mueblesgarcia.com.mx** comprado en Cloudflare Registrar y conectado al proyecto de Pages (raíz y `www`). `site` de Astro apunta al dominio nuevo. |
+| 2026-11-28 | `muebles-garcia.pages.dev` redirige con 301 a `mueblesgarcia.com.mx` (Bulk Redirects de Cloudflare: lista `redirecciones_muebles_garcia`, regla `redirigir_pages_dev_muebles_garcia`; conserva ruta y parámetros). Las vistas previas `*.muebles-garcia.pages.dev` no se redirigen. |
