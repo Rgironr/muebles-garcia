@@ -108,9 +108,13 @@ Reglas:
 - [x] Se muestran precios; si `precio` está vacío dice "Consultar precio".
 - [ ] Lista inicial de productos con fotos (¿cuántos son aprox.?).
 - [ ] Redes sociales existentes (Facebook, Instagram, TikTok).
-- [x] Dominio (2026-11-28): `mueblesgarcia.com.mx`, comprado y conectado a Cloudflare Pages (con `www`). Pendiente: verificar el correo del registro en Cloudflare.
+- [x] Dominio (2026-11-28): `mueblesgarcia.com.mx`, comprado y conectado a Cloudflare Pages (con `www`). Registrado en Google Search Console (propiedad de dominio, 2026-11-28).
 - [ ] Condiciones de mayoreo (mínimo de piezas, cómo contactar).
 - [ ] Métodos de pago aceptados (efectivo, transferencia, tarjeta, crédito/apartado).
+- [ ] **Verificar el correo del registro del dominio** en Cloudflare (aviso "Verificación de correo electrónico necesaria"); si no, el dominio puede suspenderse.
+- [ ] **Revisar Search Console** en unos días: que el sitemap pase de "No se ha podido obtener" a "Correcto" y que las páginas aparezcan en Indexación → Páginas. Si sigue fallando, volver a enviarlo.
+- [ ] **Perfil de Negocio en Google** (Google Business Profile) con la dirección de la tienda; lo verifica Amanda como dueña.
+- [ ] No borrar el registro DNS TXT `google-site-verification` (lo usa Search Console).
 - [x] Cotización enviada (2026-10-22). Detalle en `privado/cotizacion.md` (fuera de Git). Pendiente: plan de mantenimiento que elija Amanda.
 
 ## 7. Plan de trabajo
