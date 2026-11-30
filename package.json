@@ -7,7 +7,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "fotos": "node scripts/marca-de-agua.mjs"
+    "fotos": "node scripts/marca-de-agua.mjs",
+    "imagenes-sitio": "node scripts/imagenes-sitio.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",

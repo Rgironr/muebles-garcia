@@ -1,14 +1,36 @@
 ---
 import '../styles/global.css';
+import sharp from 'sharp';
 import LogoIcono from '../components/LogoIcono.astro';
 import IconoWhatsApp from '../components/IconoWhatsApp.astro';
 import { NEGOCIO, CATEGORIAS, enlaceWhatsApp, enlaceComoLlegar } from '../config';
+import { urlImagen } from '../imagenes';
 
-interface Props { titulo?: string; descripcion?: string; imagen?: string }
-const { titulo, descripcion = 'Recámaras, comedores y cocinas integrales en Muebles García. Mira los modelos y pide el tuyo por WhatsApp. Envío a domicilio.', imagen } = Astro.props;
-const tituloCompleto = titulo ? `${titulo} | ${NEGOCIO.nombre}` : `${NEGOCIO.nombre}: muebles para tu hogar`;
+interface Props {
+  titulo?: string;
+  descripcion?: string;
+  imagen?: string;       // Vista previa al compartir. Sin imagen se usa la de inicio.
+  imagenAlt?: string;
+  tipo?: 'website' | 'product';
+  precio?: number | null; // Solo en fichas de producto (etiquetas product:price de Facebook).
+  jsonLd?: (object | null)[]; // Datos estructurados (ver src/seo.ts).
+}
+const {
+  titulo,
+  descripcion = `Mueblería en ${NEGOCIO.ciudad}, Edo. Méx.: recámaras, comedores y cocinas integrales con precio. Mira los modelos y pide el tuyo por WhatsApp. Envío a domicilio.`,
+  imagen = urlImagen('/img/og-inicio.jpg'),
+  imagenAlt = `${NEGOCIO.nombre}, mueblería en ${NEGOCIO.ciudad}`,
+  tipo = 'website',
+  precio,
+  jsonLd = [],
+} = Astro.props;
+const tituloCompleto = titulo ? `${titulo} | ${NEGOCIO.nombre}` : `${NEGOCIO.nombre} | Mueblería en ${NEGOCIO.ciudad}, Edo. Méx.`;
 const ruta = Astro.url.pathname;
-const imagenOg = imagen ? new URL(imagen, Astro.site).href : undefined;
+const canonica = new URL(ruta, Astro.site).href;
+const imagenOg = new URL(imagen, Astro.site).href;
+// Medidas de la imagen para que WhatsApp y Facebook armen la vista previa sin esperar a bajarla.
+const { width: imagenAncho, height: imagenAlto } = await sharp(`public${imagen.split('?')[0]}`).metadata();
+const datos = jsonLd.filter(Boolean);
 ---
 <!doctype html>
 <html lang="es-MX">
@@ -18,13 +40,23 @@ const imagenOg = imagen ? new URL(imagen, Astro.site).href : undefined;
   <title>{tituloCompleto}</title>
   <meta name="description" content={descripcion} />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="canonical" href={new URL(ruta, Astro.site).href} />
-  <meta property="og:type" content="website" />
+  <link rel="icon" href="/icono-192.png" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="canonical" href={canonica} />
+  <meta property="og:type" content={tipo} />
   <meta property="og:locale" content="es_MX" />
   <meta property="og:site_name" content={NEGOCIO.nombre} />
+  <meta property="og:url" content={canonica} />
   <meta property="og:title" content={tituloCompleto} />
   <meta property="og:description" content={descripcion} />
-  {imagenOg && <meta property="og:image" content={imagenOg} />}
+  <meta property="og:image" content={imagenOg} />
+  {imagenAncho && <meta property="og:image:width" content={String(imagenAncho)} />}
+  {imagenAlto && <meta property="og:image:height" content={String(imagenAlto)} />}
+  <meta property="og:image:alt" content={imagenAlt} />
+  {precio && <meta property="product:price:amount" content={String(precio)} />}
+  {precio && <meta property="product:price:currency" content="MXN" />}
+  <meta name="twitter:card" content="summary_large_image" />
+  {datos.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
   <meta name="theme-color" content="#24282C" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

@@ -6,11 +6,23 @@ export const NEGOCIO = {
   whatsapp: '525591439289',
   whatsappVisible: '55 9143 9289',
   direccion: 'Av. Jardines de Morelos 507, lote 10, ext. 470, Sección Playas, Ecatepec, Edo. Méx.',
+  ciudad: 'Ecatepec',
+  // La misma dirección, separada para Google (datos estructurados de src/seo.ts).
+  direccionSeo: {
+    calle: 'Av. Jardines de Morelos 507, lote 10, ext. 470, Sección Playas',
+    municipio: 'Ecatepec de Morelos',
+    estado: 'Estado de México',
+  },
   referencias: 'Entre Nicolás Bravo y Playa Tijuana, frente a la iglesia de Sección Montes.',
   // Un renglón por grupo de días.
   horario: [
     'Lunes a viernes: 10 a.m. a 7 p.m.',
     'Sábado y domingo: 10 a.m. a 4 p.m.',
+  ],
+  // El mismo horario para Google (formato de 24 horas).
+  horarioSeo: [
+    { dias: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], abre: '10:00', cierra: '19:00' },
+    { dias: ['Saturday', 'Sunday'], abre: '10:00', cierra: '16:00' },
   ],
   zonaEnvios: '[POR DEFINIR] Zona de envíos a domicilio',
   // Ubicación de la tienda física: 19°36'11.9"N 98°59'27.8"W.

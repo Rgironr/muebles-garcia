@@ -6,11 +6,12 @@ import ProductoTarjeta from '../components/ProductoTarjeta.astro';
 import IconoWhatsApp from '../components/IconoWhatsApp.astro';
 import { NEGOCIO, CATEGORIAS, enlaceWhatsApp, mapaEmbed, enlaceComoLlegar } from '../config';
 import { urlImagen } from '../imagenes';
+import { tiendaLd } from '../seo';
 
 const destacados = (await getCollection('productos', ({ data }) => data.destacado && data.disponible))
   .sort((a, b) => a.data.codigo.localeCompare(b.data.codigo));
 ---
-<Base>
+<Base jsonLd={[tiendaLd()]}>
   <section class="portada-fondo">
     <div class="portada contenedor">
       <div class="portada-texto">

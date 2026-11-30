@@ -3,8 +3,9 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ProductoTarjeta from '../../components/ProductoTarjeta.astro';
 import IconoWhatsApp from '../../components/IconoWhatsApp.astro';
-import { CATEGORIAS, enlaceWhatsApp, type Categoria } from '../../config';
+import { NEGOCIO, CATEGORIAS, enlaceWhatsApp, type Categoria } from '../../config';
 import { urlImagen } from '../../imagenes';
+import { migasLd } from '../../seo';
 
 export function getStaticPaths() {
   return Object.keys(CATEGORIAS).map((categoria) => ({ params: { categoria } }));
@@ -16,7 +17,13 @@ const info = CATEGORIAS[categoria];
 const productos = (await getCollection('productos', ({ data }) => data.categoria === categoria))
   .sort((a, b) => Number(b.data.disponible) - Number(a.data.disponible) || a.data.codigo.localeCompare(b.data.codigo));
 ---
-<Base titulo={info.nombre} descripcion={`${info.nombre} en Muebles García. ${info.descripcion} Pide por WhatsApp.`} imagen={urlImagen(info.portada)}>
+<Base
+  titulo={`${info.nombre} en ${NEGOCIO.ciudad}`}
+  descripcion={`${info.nombre} en ${NEGOCIO.ciudad}, Edo. Méx.${productos.length > 0 ? `: ${productos.length} ${productos.length > 1 ? 'modelos' : 'modelo'} con precio` : ''}. ${info.descripcion} Pide por WhatsApp o visita la tienda.`}
+  imagen={urlImagen(info.portada)}
+  imagenAlt={`${info.nombre} de ${NEGOCIO.nombre}`}
+  jsonLd={[migasLd([{ nombre: 'Inicio', ruta: '/' }, { nombre: info.nombre, ruta: `/${categoria}/` }])]}
+>
   <div class="contenedor">
     <header class="cabecera">
       <h1>{info.nombre}</h1>

@@ -2,8 +2,9 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import IconoWhatsApp from '../../components/IconoWhatsApp.astro';
-import { CATEGORIAS, enlaceWhatsApp, formatoPrecio } from '../../config';
+import { NEGOCIO, CATEGORIAS, enlaceWhatsApp, formatoPrecio } from '../../config';
 import { fotoProducto } from '../../imagenes';
+import { productoLd, migasLd, descripcionProducto } from '../../seo';
 
 export async function getStaticPaths() {
   const productos = await getCollection('productos');
@@ -17,18 +18,35 @@ const { producto } = Astro.props as { producto: CollectionEntry<'productos'> };
 const p = producto.data;
 const categoria = CATEGORIAS[p.categoria];
 const fotos = p.fotos.map((f) => fotoProducto(p.codigo, f));
+const descripcionSeo = descripcionProducto(producto, formatoPrecio(p.precio));
+const alt = `${p.nombre}, ${categoria.nombre.toLowerCase()} de ${NEGOCIO.nombre}`;
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const mensaje = p.disponible
   ? `Hola, me interesa ${p.nombre} (${p.codigo}). ¿Me pueden dar más información?\n${url}`
   : `Hola, vi ${p.nombre} (${p.codigo}) agotado. ¿Cuándo vuelve a llegar o qué parecido tienen?\n${url}`;
 ---
-<Base titulo={p.nombre} descripcion={p.descripcion?.trim() || `${p.nombre} en Muebles García. Pregunta por este modelo por WhatsApp.`} imagen={fotos[0]}>
+<Base
+  titulo={p.nombre}
+  descripcion={descripcionSeo}
+  imagen={fotos[0]}
+  imagenAlt={alt}
+  tipo={p.precio ? 'product' : 'website'}
+  precio={p.precio}
+  jsonLd={[
+    productoLd(producto, fotos, descripcionSeo),
+    migasLd([
+      { nombre: 'Inicio', ruta: '/' },
+      { nombre: categoria.nombre, ruta: `/${p.categoria}/` },
+      { nombre: p.nombre, ruta: `/${p.categoria}/${p.codigo.toLowerCase()}/` },
+    ]),
+  ]}
+>
   <div class="contenedor">
     <a class="volver" href={`/${p.categoria}/`}>Volver a {categoria.nombre}</a>
 
     <article class="ficha">
       <div class="galeria">
-        <img class="galeria-principal" src={fotos[0]} alt={p.nombre} width="800" height="600" />
+        <img class="galeria-principal" src={fotos[0]} alt={alt} width="800" height="600" />
         {fotos.length > 1 && (
           <ul class="miniaturas" role="list">
             {fotos.map((f, i) => (
