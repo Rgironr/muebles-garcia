@@ -29,3 +29,5 @@
 | 2026-11-18 | Cambio | — | Se quita de inicio el aviso del Buen Fin y su imagen (`public/img/promos/buen-fin-2026.webp`). |
 | 2026-11-18 | Cambio | REC-011 | Se renombra a "Tocador Vanity Perla" para que quede claro que es un tocador (sigue en Recámaras). |
 | 2026-11-18 | Cambio | REC-011 | Se agregan colores: gris, chocolate y blanco. |
+| 2026-11-30 | Alta | COM-004 | Comedor Cerchas, $17,850. Incluye 6 sillas. 1 foto con marca de agua (mesa rectangular con 6 sillas). Se descartó la segunda foto (mesa cuadrada con 4 sillas): era del Comedor N (COM-005). Original en `Muebles/Comedores/Comedor Cerchas 2.jpeg`. |
+| 2026-11-30 | Alta | COM-005 | Comedor N, $15,500. Incluye 4 sillas. 1 foto con marca de agua (baja resolución, parece de catálogo: reemplazar si llega una propia). Original en `Muebles/Comedores/Comedor N.jpeg`. |
