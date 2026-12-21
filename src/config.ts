@@ -32,6 +32,13 @@ export const NEGOCIO = {
 };
 
 export const CATEGORIAS = {
+  salas: {
+    nombre: 'Salas',
+    prefijo: 'SAL',
+    descripcion: 'Sofás, esquineros y salas para recibir y descansar.',
+    portada: '/img/portadas/salas.webp',
+    portadaPosicion: 'center',
+  },
   recamaras: {
     nombre: 'Recámaras',
     prefijo: 'REC',

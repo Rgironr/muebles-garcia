@@ -27,6 +27,7 @@ const PESO_MAXIMO = 200 * 1024; // 200 KB (regla del proyecto)
 // para que la marca quede dentro de la casa. posicion: 0 = lado izquierdo de la foto, 1 = derecho.
 // Si se cambia la foto de portada, cambiar aquí y correr npm run fotos.
 const PORTADAS = [
+  { categoria: 'salas', foto: 'sal-001/sal-001-1.jpg', posicion: 0.45 },
   { categoria: 'recamaras', foto: 'rec-001/rec-001-1.webp', posicion: 0.8 },
   { categoria: 'comedores', foto: 'com-001/com-001-1.svg', posicion: 0.5 },
   { categoria: 'cocinas', foto: 'coc-001/coc-001-1.svg', posicion: 0.5 },

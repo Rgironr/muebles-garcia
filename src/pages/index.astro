@@ -15,7 +15,7 @@ const destacados = (await getCollection('productos', ({ data }) => data.destacad
   <section class="portada-fondo">
     <div class="portada contenedor">
       <div class="portada-texto">
-        <h1>Recámaras, comedores y cocinas para tu casa</h1>
+        <h1>Salas, recámaras, comedores y cocinas para tu casa</h1>
         <p class="entrada">Mira los modelos, pregúntanos lo que quieras por WhatsApp y te lo llevamos a domicilio.</p>
         <a class="boton boton-whatsapp" href={enlaceWhatsApp('Hola, vi su sitio web y quiero información sobre sus muebles.')} target="_blank" rel="noopener">
           <IconoWhatsApp /> Preguntar por WhatsApp
@@ -97,7 +97,7 @@ const destacados = (await getCollection('productos', ({ data }) => data.destacad
   /* Las casas comparten un mismo piso: una calle. */
   .portada-casas {
     list-style: none; margin: 0; padding: 2rem .75rem 0;
-    display: grid; grid-template-columns: repeat(3, 1fr); column-gap: clamp(.75rem, 3vw, 2rem);
+    display: grid; grid-template-columns: repeat(4, 1fr); column-gap: clamp(.75rem, 3vw, 2rem);
   }
   .puerta { display: block; color: inherit; text-decoration: none; }
   .puerta :global(.casa) { transition: transform .35s ease; }
