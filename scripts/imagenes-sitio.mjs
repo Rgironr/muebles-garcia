@@ -63,8 +63,9 @@ async function ogInicio() {
     <text x="60" y="330" font-family="DejaVu Sans, sans-serif" font-size="30" letter-spacing="10" fill="#fff">MUEBLES</text>
     <text x="56" y="400" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="72" fill="#fff">GARCÍA</text>
     <rect x="60" y="440" width="80" height="5" fill="${OCRE}"/>
-    <text x="60" y="495" font-family="DejaVu Sans, sans-serif" font-size="26" fill="${OCRE_CLARO}">Recámaras, comedores y cocinas</text>
-    <text x="60" y="535" font-family="DejaVu Sans, sans-serif" font-size="26" fill="${OCRE_CLARO}">Ecatepec, Edo. Méx.</text>
+    <text x="60" y="488" font-family="DejaVu Sans, sans-serif" font-size="26" fill="${OCRE_CLARO}">Salas, recámaras, comedores</text>
+    <text x="60" y="524" font-family="DejaVu Sans, sans-serif" font-size="26" fill="${OCRE_CLARO}">y cocinas</text>
+    <text x="60" y="574" font-family="DejaVu Sans, sans-serif" font-size="26" fill="${OCRE_CLARO}">Ecatepec, Edo. Méx.</text>
   </svg>`);
 
   await sharp({ create: { width: ANCHO, height: ALTO, channels: 3, background: CARBON } })
