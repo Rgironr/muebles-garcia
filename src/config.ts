@@ -35,6 +35,13 @@ export const NEGOCIO = {
   productosDeEjemplo: false,
 };
 
+// Analítica (PostHog). Token del proyecto (empieza con phc_; es público por diseño). Vacío = desactivada.
+// Host: https://us.i.posthog.com (nube de EE. UU.) o https://eu.i.posthog.com (UE).
+export const POSTHOG = {
+  token: '',
+  host: 'https://us.i.posthog.com',
+};
+
 export const CATEGORIAS = {
   salas: {
     nombre: 'Salas',

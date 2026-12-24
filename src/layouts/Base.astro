@@ -3,6 +3,7 @@ import '../styles/global.css';
 import sharp from 'sharp';
 import LogoIcono from '../components/LogoIcono.astro';
 import IconoWhatsApp from '../components/IconoWhatsApp.astro';
+import PostHog from '../components/PostHog.astro';
 import { NEGOCIO, CATEGORIAS, enlaceWhatsApp, enlaceComoLlegar } from '../config';
 import { urlImagen } from '../imagenes';
 
@@ -57,6 +58,7 @@ const datos = jsonLd.filter(Boolean);
   {precio && <meta property="product:price:currency" content="MXN" />}
   <meta name="twitter:card" content="summary_large_image" />
   {datos.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+  <PostHog />
   <meta name="theme-color" content="#24282C" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
