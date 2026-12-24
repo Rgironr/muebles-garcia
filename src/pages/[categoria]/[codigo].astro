@@ -24,6 +24,9 @@ const url = new URL(Astro.url.pathname, Astro.site).href;
 const mensaje = p.disponible
   ? `Hola, me interesa ${p.nombre} (${p.codigo}). ¿Me pueden dar más información?\n${url}`
   : `Hola, vi ${p.nombre} (${p.codigo}) agotado. ¿Cuándo vuelve a llegar o qué parecido tienen?\n${url}`;
+// Si la descripción es "Contado $X · Apartado $Y.", se muestra como dos precios.
+const planes = p.descripcion?.match(/^Contado\s+(\$[\d,]+)\s*[·.,]\s*Apartado\s+(\$[\d,]+)\.?$/i);
+const textoPedir = p.disponible ? 'Pedir por WhatsApp' : 'Preguntar cuándo llega';
 ---
 <Base
   titulo={p.nombre}
@@ -67,14 +70,21 @@ const mensaje = p.disponible
 
       <div class="datos">
         <h1>{p.nombre}</h1>
-        <p class="precio">{formatoPrecio(p.precio)}</p>
+        {planes && (
+          <dl class="planes">
+            <div class="plan-contado"><dt>De contado</dt><dd>{planes[1]}</dd></div>
+            <div><dt>Apartado</dt><dd>{planes[2]}</dd></div>
+          </dl>
+        )}
+        {planes && <p class="nota-apartado">{NEGOCIO.apartado}.</p>}
+        {!planes && <p class="precio">{formatoPrecio(p.precio)}</p>}
         <p class:list={['estado', { agotado: !p.disponible }]}>
           {p.disponible ? 'Disponible' : 'Agotado por ahora'}
         </p>
-        {p.descripcion && <p class="descripcion">{p.descripcion}</p>}
+        {!planes && p.descripcion && <p class="descripcion">{p.descripcion}</p>}
 
-        <a class="boton boton-whatsapp pedir" href={enlaceWhatsApp(mensaje)} target="_blank" rel="noopener">
-          <IconoWhatsApp /> {p.disponible ? 'Pedir por WhatsApp' : 'Preguntar cuándo llega'}
+        <a id="pedir-principal" class="boton boton-whatsapp pedir" href={enlaceWhatsApp(mensaje)} target="_blank" rel="noopener">
+          <IconoWhatsApp /> {textoPedir}
         </a>
 
         <dl class="detalles">
@@ -85,6 +95,16 @@ const mensaje = p.disponible
         </dl>
       </div>
     </article>
+  </div>
+
+  <div class="barra-pedir" id="barra-pedir" hidden>
+    <div class="barra-datos">
+      <span class="barra-nombre">{p.nombre}</span>
+      <span class="barra-precio">{formatoPrecio(p.precio)}</span>
+    </div>
+    <a class="boton boton-whatsapp" href={enlaceWhatsApp(mensaje)} target="_blank" rel="noopener">
+      <IconoWhatsApp /> {textoPedir}
+    </a>
   </div>
 </Base>
 
@@ -98,6 +118,13 @@ const mensaje = p.disponible
       });
     });
   });
+
+  // En celular, la barra fija aparece cuando el botón principal sale de la pantalla.
+  const principal = document.getElementById('pedir-principal');
+  const barra = document.getElementById('barra-pedir');
+  if (principal && barra && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => { barra.hidden = e.isIntersecting; }).observe(principal);
+  }
 </script>
 
 <style>
@@ -119,6 +146,28 @@ const mensaje = p.disponible
   .descripcion { max-width: 60ch; margin: 0 0 1.5rem; }
   .pedir { width: 100%; justify-content: center; font-size: 1.0625rem; padding-block: 1rem; }
   @media (min-width: 56rem) { .pedir { width: auto; } }
+
+  .nota-apartado { margin: .5rem 0 0; font-size: .9375rem; color: var(--texto-suave); }
+  .planes { display: flex; gap: 2rem; margin: 0; padding: 0; }
+  .planes dd { font-family: var(--f-display); }
+  .planes .plan-contado dd { font-weight: 800; font-size: 1.75rem; color: var(--ocre-oscuro); }
+  .planes dt { font-size: .9375rem; color: var(--texto-suave); }
+  .planes dd { margin: 0; font-weight: 700; font-size: 1.25rem; color: var(--carbon); }
+
+  /* Barra fija de WhatsApp: solo en celular. */
+  .barra-pedir {
+    position: fixed; inset: auto 0 0 0; z-index: 5;
+    display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+    padding: .625rem var(--margen) calc(.625rem + env(safe-area-inset-bottom));
+    background: var(--blanco); border-top: 1px solid var(--linea); box-shadow: 0 -4px 16px rgb(0 0 0 / .08);
+  }
+  .barra-pedir[hidden] { display: none; }
+  .barra-datos { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+  .barra-nombre { font-size: .875rem; color: var(--texto-suave); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .barra-precio { font-family: var(--f-display); font-weight: 800; font-size: 1.125rem; color: var(--ocre-oscuro); }
+  .barra-pedir .boton { flex: none; padding: .75rem 1.125rem; }
+  @media (min-width: 56rem) { .barra-pedir { display: none !important; } }
+  @media (max-width: 55.99rem) { :global(.pie) { padding-bottom: 6rem; } }
 
   .detalles { display: grid; grid-template-columns: max-content 1fr; gap: .625rem 1.25rem; margin: 2rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--linea); }
   .detalles dt { font-weight: 500; color: var(--texto-suave); }

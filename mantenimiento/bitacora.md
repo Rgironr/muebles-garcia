@@ -56,3 +56,7 @@
 | 2026-12-23 | Cambio | — | La casa de Cocinas en inicio (`public/img/portadas/cocinas.webp`) ahora usa la foto real de COC-007 con marca de agua (antes un dibujo de ejemplo). |
 | 2026-12-23 | Cambio | — | El enlace "VisionaryAI" del pie ahora apunta a https://www.visionaryai.vision/paginas-web-y-seo/. |
 | 2026-12-23 | Cambio | — | Envíos: "Envío a domicilio gratis a 5 km a la redonda; más lejos, a convenir" (`zonaEnvios` en `src/config.ts`), en lugar del marcador [POR DEFINIR]. |
+| 2026-12-24 | Cambio | — | Foto de la fachada de la tienda en "Visita la tienda" de inicio (`public/img/tienda/fachada.webp`, con marca de agua). Original en `privado/fotos-originales/tienda/fachada.jpg`; la genera `npm run fotos` (constante `FACHADA`). |
+| 2026-12-24 | Cambio | — | Diseño: barra fija de WhatsApp en la ficha (celular), nuevo título de portada, contado/apartado en dos columnas y crédito del pie discreto. |
+| 2026-12-24 | Cambio | — | PostHog preparado (`POSTHOG` en `src/config.ts`, `src/components/PostHog.astro`; evento `clic_whatsapp`). Desactivado hasta poner el token del proyecto. |
+| 2026-12-24 | Cambio | — | Datos de Amanda: 14 años de operación, pago en efectivo o tarjeta, apartado de 1 a 4 meses respetando el precio. Franja de confianza en inicio, nota en fichas y `paymentAccepted` en los datos estructurados. |

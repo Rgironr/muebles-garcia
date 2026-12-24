@@ -38,6 +38,7 @@ export function tiendaLd() {
       closes: h.cierra,
     })),
     currenciesAccepted: 'MXN',
+    paymentAccepted: 'Efectivo, tarjeta',
   };
 }
 

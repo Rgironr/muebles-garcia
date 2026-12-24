@@ -151,15 +151,11 @@ const datos = jsonLd.filter(Boolean);
   .pie-marca { font-family: var(--f-display); font-weight: 800; font-size: 1.5rem; color: #fff; }
   .pie-titulo { font-size: 1.0625rem; color: var(--ocre-claro); margin: 0 0 .5rem; letter-spacing: 0; }
   .pie-credito { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid rgb(255 255 255 / .15); }
-  .pie-credito p { margin: 0; font-size: 1.0625rem; color: #fff; text-align: center; line-height: 2.2; }
-  .pie-credito p > strong { color: #FFC857; }
-  .pie-credito a {
-    display: inline-block; padding: .2rem .9rem; border-radius: 99px;
-    background: linear-gradient(90deg, #FFC857, #FF7A3D); color: var(--carbon);
-    text-decoration: none; box-shadow: 0 0 14px rgb(255 160 70 / .45);
-    transition: transform .15s, box-shadow .15s;
-  }
-  .pie-credito a:hover { transform: translateY(-1px); box-shadow: 0 0 20px rgb(255 160 70 / .7); }
+  .pie-credito p { margin: 0; font-size: .9375rem; color: #B9B6B0; text-align: center; }
+  .pie-credito strong { font-weight: 500; color: #E4E2DE; }
+  .pie-credito a { color: #E4E2DE; text-underline-offset: 3px; }
+  .pie-credito a:hover { color: #fff; }
+  .pie a:not(.boton) { color: var(--ocre-claro); }
 
   /* En celular el menú baja a su propio renglón para que quepan todas las secciones. */
   @media (max-width: 40rem) {

@@ -15,8 +15,8 @@ const destacados = (await getCollection('productos', ({ data }) => data.destacad
   <section class="portada-fondo">
     <div class="portada contenedor">
       <div class="portada-texto">
-        <h1>Salas, recámaras, comedores y cocinas para tu casa</h1>
-        <p class="entrada">Mira los modelos, pregúntanos lo que quieras por WhatsApp y te lo llevamos a domicilio.</p>
+        <h1>Muebles con precio a la vista, entregados en tu casa</h1>
+        <p class="entrada">Salas, recámaras, comedores y cocinas. Elige tu modelo, pregúntanos por WhatsApp y te lo llevamos. Envío sin costo a 5 km a la redonda de la tienda en Ecatepec.</p>
         <a class="boton boton-whatsapp" href={enlaceWhatsApp('Hola, vi su sitio web y quiero información sobre sus muebles.')} target="_blank" rel="noopener">
           <IconoWhatsApp /> Preguntar por WhatsApp
         </a>
@@ -35,6 +35,12 @@ const destacados = (await getCollection('productos', ({ data }) => data.destacad
     </div>
   </section>
 
+
+  <section class="garantias contenedor" aria-label="Por qué comprar con nosotros">
+    <p><strong>{NEGOCIO.aniosDeExperiencia} años</strong> vendiendo muebles en {NEGOCIO.ciudad}</p>
+    <p><strong>{NEGOCIO.formasDePago}</strong> para pagar como te convenga</p>
+    <p><strong>Apartado de 1 a 4 meses</strong> y se respeta el precio</p>
+  </section>
 
   {destacados.length > 0 && (
     <section class="contenedor bloque">
@@ -64,6 +70,10 @@ const destacados = (await getCollection('productos', ({ data }) => data.destacad
         <p class="visitanos-datos">{NEGOCIO.horario.map((h, i) => <>{i > 0 && <br />}{h}</>)}</p>
         <a class="boton boton-borde" href={enlaceComoLlegar()} target="_blank" rel="noopener">Cómo llegar</a>
       </div>
+      <figure class="fachada">
+        <img src={urlImagen('/img/tienda/fachada.webp')} alt={`Fachada de ${NEGOCIO.nombre}: toldo azul con la palabra Muebles y la entrada de la tienda`} width="899" height="1023" loading="lazy" />
+        <figcaption>Así se ve la tienda. Busca el toldo azul.</figcaption>
+      </figure>
       <div class="mapa">
         <iframe
           src={mapaEmbed()}
@@ -126,6 +136,11 @@ const destacados = (await getCollection('productos', ({ data }) => data.destacad
   .portada-casas li { animation: levantar .7s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i) * 140ms + 100ms); }
 
 
+  .garantias { display: grid; gap: .75rem 2rem; margin-top: 2rem; padding-block: 1.25rem; border-bottom: 1px solid var(--linea); }
+  @media (min-width: 48rem) { .garantias { grid-template-columns: repeat(3, 1fr); } }
+  .garantias p { margin: 0; color: var(--texto-suave); }
+  .garantias strong { display: block; font-family: var(--f-display); font-size: 1.1875rem; color: var(--carbon); }
+
   .bloque { margin-top: clamp(3.5rem, 8vw, 6rem); }
 
   .pasos { list-style: none; counter-reset: paso; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 1.5rem; }
@@ -135,13 +150,26 @@ const destacados = (await getCollection('productos', ({ data }) => data.destacad
   .pasos strong { font-family: var(--f-display); display: block; font-size: 1.125rem; color: var(--carbon); }
 
   .visitanos-fondo { background: var(--piedra); }
-  .visitanos { display: grid; gap: 1.5rem; align-items: center; padding-block: clamp(2.5rem, 6vw, 4.5rem); }
-  @media (min-width: 52rem) { .visitanos { grid-template-columns: 5fr 7fr; gap: 3rem; } }
+  .visitanos { display: grid; gap: 1.5rem; align-items: start; padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+  .visitanos-texto { align-self: center; }
+  /* Escritorio: texto, foto y mapa en una fila. Tableta: texto y foto arriba, mapa abajo. */
+  @media (min-width: 40rem) {
+    .visitanos { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .mapa { grid-column: 1 / -1; }
+  }
+  @media (min-width: 64rem) {
+    .visitanos { grid-template-columns: 4fr 4fr 5fr; gap: 2rem; align-items: center; }
+    .mapa { grid-column: auto; }
+  }
+  .fachada { margin: 0; }
+  .fachada img { display: block; width: 100%; height: auto; border-radius: 4px; }
+  .fachada figcaption { margin-top: .5rem; font-size: .9375rem; color: var(--texto-suave); }
   .visitanos-texto p { color: var(--texto-suave); max-width: 40ch; }
   .visitanos-datos { color: var(--texto) !important; font-weight: 500; margin-bottom: .5rem; }
   .visitanos-referencias { font-size: .9375rem; margin: 0 0 1rem; }
   .visitanos-datos:last-of-type { margin-bottom: 1.5rem; }
   .mapa { border-radius: 4px; overflow: hidden; border: 1px solid var(--linea); background: #fff; aspect-ratio: 4 / 3; }
-  @media (min-width: 52rem) { .mapa { aspect-ratio: 16 / 10; } }
+  @media (min-width: 40rem) { .mapa { aspect-ratio: 16 / 7; } }
+  @media (min-width: 64rem) { .mapa { aspect-ratio: 4 / 5; } }
   .mapa iframe { display: block; width: 100%; height: 100%; border: 0; }
 </style>

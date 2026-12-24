@@ -27,6 +27,10 @@ export const NEGOCIO = {
   zonaEnvios: 'Envío a domicilio sin costo en un radio de 5 km; para distancias mayores, consúltanos la tarifa',
   // Ubicación de la tienda física: 19°36'11.9"N 98°59'27.8"W.
   ubicacion: { lat: 19.603306, lng: -98.991056 },
+  // Datos de confianza (confirmados por Amanda, 2026-12-24).
+  aniosDeExperiencia: 14,
+  formasDePago: 'Efectivo o tarjeta',
+  apartado: 'Aparta de 1 a 4 meses y te respetamos el precio',
   // Mientras sea true, se muestra un aviso de que los productos son de ejemplo.
   productosDeEjemplo: false,
 };

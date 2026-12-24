@@ -110,7 +110,7 @@ Reglas:
 - [ ] Redes sociales existentes (Facebook, Instagram, TikTok).
 - [x] Dominio (2026-11-28): `mueblesgarcia.com.mx`, comprado y conectado a Cloudflare Pages (con `www`). Registrado en Google Search Console (propiedad de dominio, 2026-11-28).
 - [ ] Condiciones de mayoreo (mínimo de piezas, cómo contactar).
-- [ ] Métodos de pago aceptados (efectivo, transferencia, tarjeta, crédito/apartado).
+- [x] Pagos y trayectoria (2026-12-24): 14 años de operación; se paga en efectivo o con tarjeta; apartado de 1 a 4 meses respetando el precio. En `NEGOCIO` de `src/config.ts`. Falta confirmar si también aceptan transferencia.
 - [ ] **Verificar el correo del registro del dominio** en Cloudflare (aviso "Verificación de correo electrónico necesaria"); si no, el dominio puede suspenderse.
 - [ ] **Revisar Search Console** en unos días: que el sitemap pase de "No se ha podido obtener" a "Correcto" y que las páginas aparezcan en Indexación → Páginas. Si sigue fallando, volver a enviarlo.
 - [ ] **Perfil de Negocio en Google** (Google Business Profile) con la dirección de la tienda; lo verifica Amanda como dueña.
@@ -164,3 +164,5 @@ Reglas:
 | 2026-11-28 | `muebles-garcia.pages.dev` redirige con 301 a `mueblesgarcia.com.mx` (Bulk Redirects de Cloudflare: lista `redirecciones_muebles_garcia`, regla `redirigir_pages_dev_muebles_garcia`; conserva ruta y parámetros). Las vistas previas `*.muebles-garcia.pages.dev` no se redirigen. |
 | 2026-11-30 | SEO: datos estructurados JSON-LD en `src/seo.ts` (`FurnitureStore` en inicio, `Product` con precio en MXN solo en productos con precio, `BreadcrumbList` en categorías y fichas). Títulos y descripciones con "Ecatepec"; si la ficha no trae una descripción de 60 caracteres o más, se arma con nombre, precio, colores y medidas. Imagen para compartir el inicio (`public/img/og-inicio.jpg`) e íconos PNG (`apple-touch-icon.png`, `icono-192.png`, `icono-512.png`), generados con `npm run imagenes-sitio` (volver a correrlo si cambian el logo o la portada de recámaras). |
 | 2026-12-21 | Nueva categoría **Salas** (`/salas/`, prefijo `SAL`, primera en el menú y en inicio). Primer producto: SAL-001 Sala Fibonacci. Los dos precios (contado y apartado) se publican: contado como precio y ambos en la descripción. |
+| 2026-12-24 | Foto de la fachada en inicio (sección "Visita la tienda"), generada por `npm run fotos` desde `privado/fotos-originales/tienda/fachada.jpg`. Barra fija de WhatsApp en fichas (celular) y nuevo título de portada. PostHog preparado pero desactivado hasta tener el token. |
+| 2026-12-24 | Franja de confianza en inicio (14 años, efectivo o tarjeta, apartado de 1 a 4 meses con precio respetado) y nota de apartado en las fichas con precio de contado y apartado. |

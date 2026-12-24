@@ -34,6 +34,11 @@ const PORTADAS = [
 ];
 const DESTINO_PORTADAS = 'public/img/portadas';
 
+// Foto de la fachada de la tienda (sección "Visita la tienda" de inicio). Original en
+// privado/fotos-originales/tienda/fachada.jpg. Se recorta en vertical (de arriba hacia abajo,
+// 'desde' y 'hasta' son proporciones del alto) para dejar el toldo, la entrada y un poco de banqueta.
+const FACHADA = { origen: 'tienda/fachada.jpg', destino: 'public/img/tienda/fachada.webp', desde: 0.14, hasta: 0.78 };
+
 const OCRE = '#B07A3A';
 const fuentes = createRequire(import.meta.url).resolve('@fontsource/red-hat-display/package.json').replace(/package\.json$/, 'files/');
 const FUENTE_500 = fuentes + 'red-hat-display-latin-500-normal.woff';
@@ -172,6 +177,22 @@ async function portada({ categoria, foto, posicion }) {
   console.log(`✓ ${destino}  ${ancho}×${info.height}  ${r.kb} KB (portada)`);
 }
 
+async function fachada({ origen, destino, desde, hasta }) {
+  const { data, info } = await abrir(join(ORIGENES, origen)).resize({ width: 1000, withoutEnlargement: true }).toBuffer({ resolveWithObject: true });
+  const top = Math.round(info.height * desde);
+  const alto = Math.round(info.height * hasta) - top;
+  const recorte = await sharp(data).extract({ left: 0, top, width: info.width, height: alto }).toBuffer();
+  const marca = await marcaDeAgua(info.width);
+  const conMarca = await sharp(recorte).composite([{
+    input: marca.data,
+    left: info.width - marca.ancho - marca.distancia,
+    top: alto - marca.alto - marca.distancia,
+  }]).toBuffer();
+  await mkdir(join(destino, '..'), { recursive: true });
+  const r = await guardarWebp(conMarca, destino);
+  console.log(`✓ ${destino}  ${info.width}×${alto}  ${r.kb} KB (fachada)`);
+}
+
 // Ancho y alto con los que se ve el video, ya girado (los celulares graban de lado y guardan el giro aparte).
 async function medidasVideo(origen) {
   const d = await readFile(origen);
@@ -213,7 +234,7 @@ async function procesarVideo(origen, destino) {
   return { ancho, alto, kb: Math.round((await stat(destino)).size / 1024) };
 }
 
-const codigos = (await readdir(ORIGENES, { withFileTypes: true })).filter((d) => d.isDirectory()).map((d) => d.name);
+const codigos = (await readdir(ORIGENES, { withFileTypes: true })).filter((d) => d.isDirectory() && d.name !== 'tienda').map((d) => d.name);
 let total = 0;
 for (const codigo of codigos.sort()) {
   await mkdir(join(DESTINO, codigo), { recursive: true });
@@ -234,4 +255,5 @@ for (const codigo of codigos.sort()) {
 }
 await mkdir(DESTINO_PORTADAS, { recursive: true });
 for (const p of PORTADAS) await portada(p);
+await fachada(FACHADA);
 console.log(total ? `\n${total} imagen(es) y ${PORTADAS.length} portada(s) procesadas.` : `No hay fotos en ${ORIGENES}/<codigo>/.`);
