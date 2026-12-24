@@ -24,7 +24,7 @@ export const NEGOCIO = {
     { dias: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], abre: '10:00', cierra: '19:00' },
     { dias: ['Saturday', 'Sunday'], abre: '10:00', cierra: '16:00' },
   ],
-  zonaEnvios: 'Envío a domicilio gratis a 5 km a la redonda; más lejos, a convenir',
+  zonaEnvios: 'Envío a domicilio sin costo en un radio de 5 km; para distancias mayores, consúltanos la tarifa',
   // Ubicación de la tienda física: 19°36'11.9"N 98°59'27.8"W.
   ubicacion: { lat: 19.603306, lng: -98.991056 },
   // Mientras sea true, se muestra un aviso de que los productos son de ejemplo.
