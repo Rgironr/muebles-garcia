@@ -54,3 +54,4 @@
 | 2026-12-23 | Alta | COC-007 | Cocina Marruecos, $15,000. Medidas: 2.40 m lineal. Color: cualquier color (campo `colores` vacío, como en las salas). 2 fotos reales con marca de agua (vista de frente y vista lateral con el cajón de botes de basura abierto). Originales en `privado/fotos-originales/coc-007/`. |
 | 2026-12-23 | Baja | COC-001, COC-002, COC-003 | Se eliminan las 3 cocinas de ejemplo (dibujos provisionales sin marca), con sus imágenes y originales. Cocinas queda solo con productos reales (COC-004 a COC-007). |
 | 2026-12-23 | Cambio | — | La casa de Cocinas en inicio (`public/img/portadas/cocinas.webp`) ahora usa la foto real de COC-007 con marca de agua (antes un dibujo de ejemplo). |
+| 2026-12-23 | Cambio | — | El enlace "VisionaryAI" del pie ahora apunta a https://www.visionaryai.vision/paginas-web-y-seo/. |
