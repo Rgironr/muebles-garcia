@@ -55,3 +55,4 @@
 | 2026-12-23 | Baja | COC-001, COC-002, COC-003 | Se eliminan las 3 cocinas de ejemplo (dibujos provisionales sin marca), con sus imágenes y originales. Cocinas queda solo con productos reales (COC-004 a COC-007). |
 | 2026-12-23 | Cambio | — | La casa de Cocinas en inicio (`public/img/portadas/cocinas.webp`) ahora usa la foto real de COC-007 con marca de agua (antes un dibujo de ejemplo). |
 | 2026-12-23 | Cambio | — | El enlace "VisionaryAI" del pie ahora apunta a https://www.visionaryai.vision/paginas-web-y-seo/. |
+| 2026-12-23 | Cambio | — | Envíos: "Envío a domicilio gratis a 5 km a la redonda; más lejos, a convenir" (`zonaEnvios` en `src/config.ts`), en lugar del marcador [POR DEFINIR]. |
