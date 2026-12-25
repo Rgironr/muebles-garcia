@@ -34,6 +34,7 @@ body {
   font-family: var(--f-texto);
   font-size: 1.0625rem;
   line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
 }
 img { max-width: 100%; height: auto; }
 a { color: var(--azul); }
