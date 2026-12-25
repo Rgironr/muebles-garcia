@@ -10,7 +10,7 @@ Muebles García es una mueblería en Ecatepec con 14 años de experiencia. Vende
 
 ## Estado (2026-12-25)
 
-Ya aplicado por Claude desde el navegador de Rafael: descripción nueva y categoría adicional "Tienda de sofás" (ambas en revisión de Google, hasta 10 minutos). Search Console: indexación solicitada para el inicio y `/salas/`. Falta: fotos, productos, atributos, chat, horario de fin de año y opiniones.
+Ya aplicado por Claude desde el navegador de Rafael: descripción nueva y categoría adicional "Tienda de sofás" (ambas en revisión de Google, hasta 10 minutos). Search Console: indexación solicitada para el inicio y `/salas/`. Logotipo subido (`logos/muebles-garcia/logo-perfil-google.png`, generado con `node scripts/logo-perfil.mjs`). Fotos: fachada (pendiente de revisión), Amanda en la tienda con el comedor y con el sofá (ya estaban). Falta: foto de portada, productos, atributos, chat, horario de fin de año y opiniones.
 
 ## Categorías
 
