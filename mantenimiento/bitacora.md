@@ -60,3 +60,4 @@
 | 2026-12-24 | Cambio | — | Diseño: barra fija de WhatsApp en la ficha (celular), nuevo título de portada, contado/apartado en dos columnas y crédito del pie discreto. |
 | 2026-12-24 | Cambio | — | PostHog preparado (`POSTHOG` en `src/config.ts`, `src/components/PostHog.astro`; evento `clic_whatsapp`). Desactivado hasta poner el token del proyecto. |
 | 2026-12-24 | Cambio | — | Datos de Amanda: 14 años de operación, pago en efectivo o tarjeta, apartado de 1 a 4 meses respetando el precio. Franja de confianza en inicio, nota en fichas y `paymentAccepted` en los datos estructurados. |
+| 2026-12-25 | Alta | COM-006 | Comedor N, $7,990. Descripción: "Para 4 personas." (Rafael escribió "4 personas"). 1 foto real con marca de agua (4 sillas de madera con asiento de tela, mesa cuadrada). Ojo: el nombre "Comedor N" ya lo usa COM-005 ($15,500); confirmar si debe llevar otro nombre. Original en `privado/fotos-originales/com-006/`. |
