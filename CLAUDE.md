@@ -115,6 +115,13 @@ Reglas:
 - [ ] **Revisar Search Console** en unos días: que el sitemap pase de "No se ha podido obtener" a "Correcto" y que las páginas aparezcan en Indexación → Páginas. Si sigue fallando, volver a enviarlo.
 - [ ] **Perfil de Negocio en Google** (Google Business Profile) con la dirección de la tienda; lo verifica Amanda como dueña.
 - [ ] No borrar el registro DNS TXT `google-site-verification` (lo usa Search Console).
+- [ ] **PostHog:** falta el token del proyecto (`phc_…`) y la región (EE. UU. o UE) para activarlo en `POSTHOG` de `src/config.ts`. Mientras esté vacío no se carga nada. Definir si se avisa del uso de analítica en un aviso de privacidad.
+- [ ] Confirmar con Amanda si también aceptan **transferencia** (hoy el sitio dice "efectivo o tarjeta") y si el texto de "14 años" se cambia por "desde 2012" para que no caduque.
+- [ ] Foto real de **Comedores** para la casa de inicio (hoy es un dibujo de ejemplo) y más fotos por producto (detalle de tela, vista lateral).
+- [ ] Reemplazar las fotos de catálogo ajeno de las cocinas COC-004, COC-005 y COC-006 cuando lleguen propias (ver bitácora).
+- [ ] Revisar el sitio en ancho de tableta (~800 px): fila de casas de inicio y fotos de "Visita la tienda".
+- [ ] Decidir qué hacer con la carpeta `Muebles/` (sin versionar en la raíz del proyecto).
+- [ ] Ideas de la revisión de diseño sin hacer: "Otros que te pueden gustar" en la ficha, filtros por precio cuando haya más de ~12 productos por categoría, enlace "Ubicación" en el menú, tipografías propias en lugar de Google Fonts, bajar la altura del encabezado.
 - [x] Cotización enviada (2026-10-22). Detalle en `privado/cotizacion.md` (fuera de Git). Pendiente: plan de mantenimiento que elija Amanda.
 
 ## 7. Plan de trabajo
@@ -166,3 +173,4 @@ Reglas:
 | 2026-12-21 | Nueva categoría **Salas** (`/salas/`, prefijo `SAL`, primera en el menú y en inicio). Primer producto: SAL-001 Sala Fibonacci. Los dos precios (contado y apartado) se publican: contado como precio y ambos en la descripción. |
 | 2026-12-24 | Foto de la fachada en inicio (sección "Visita la tienda"), generada por `npm run fotos` desde `privado/fotos-originales/tienda/fachada.jpg`. Barra fija de WhatsApp en fichas (celular) y nuevo título de portada. PostHog preparado pero desactivado hasta tener el token. |
 | 2026-12-24 | Franja de confianza en inicio (14 años, efectivo o tarjeta, apartado de 1 a 4 meses con precio respetado) y nota de apartado en las fichas con precio de contado y apartado. |
+| 2026-12-25 | Paleta más viva: se suma el **azul del toldo** de la fachada (`#2B57A4`, profundo `#162F5C`), **mostaza** `#F2B53F` y **cielo** `#DDEBF8` al ocre del logo. El carbón queda solo para el logotipo. Tokens en `src/styles/global.css`. |

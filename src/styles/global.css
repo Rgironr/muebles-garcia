@@ -4,11 +4,19 @@
   --ocre-oscuro: #8C5E28;
   --ocre-claro: #EBD9BD;
   --piedra: #ECEAE6;
+  /* Color del toldo de la tienda y su pareja cálida */
+  --azul: #2B57A4;
+  --azul-profundo: #162F5C;
+  --cielo: #DDEBF8;
+  --cielo-suave: #EEF5FC;
+  --mostaza: #F2B53F;
+  --mostaza-claro: #FBE3A8;
+  --crema: #FFF6DF;
   --blanco: #FFFFFF;
   --texto: #24282C;
-  --texto-suave: #5C6167;
-  --linea: #DAD7D1;
-  --whatsapp: #1F7A4D;
+  --texto-suave: #4F5560;
+  --linea: #D6DEEA;
+  --whatsapp: #17824A;
 
   --f-display: 'Red Hat Display', system-ui, sans-serif;
   --f-texto: 'Red Hat Text', system-ui, sans-serif;
@@ -28,10 +36,10 @@ body {
   line-height: 1.55;
 }
 img { max-width: 100%; height: auto; }
-a { color: var(--ocre-oscuro); }
-:focus-visible { outline: 3px solid var(--ocre); outline-offset: 3px; border-radius: 2px; }
+a { color: var(--azul); }
+:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; border-radius: 2px; }
 
-h1, h2, h3 { font-family: var(--f-display); color: var(--carbon); text-wrap: balance; }
+h1, h2, h3 { font-family: var(--f-display); color: var(--azul-profundo); text-wrap: balance; }
 h1 { font-size: clamp(2.25rem, 6vw, 3.75rem); line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 1rem; }
 h2 { font-size: clamp(1.625rem, 3.5vw, 2.25rem); line-height: 1.15; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 .75rem; }
 
@@ -44,9 +52,10 @@ h2 { font-size: clamp(1.625rem, 3.5vw, 2.25rem); line-height: 1.15; font-weight:
   text-decoration: none; border: 2px solid transparent; cursor: pointer;
 }
 .boton-whatsapp { background: var(--whatsapp); color: #fff; }
-.boton-whatsapp:hover { background: #17633e; }
-.boton-borde { border-color: var(--carbon); color: var(--carbon); background: transparent; }
-.boton-borde:hover { background: var(--carbon); color: #fff; }
+.boton-whatsapp { box-shadow: 0 6px 16px -6px rgb(23 130 74 / .6); }
+.boton-whatsapp:hover { background: #106b3b; }
+.boton-borde { border-color: var(--azul); color: var(--azul); background: transparent; }
+.boton-borde:hover { background: var(--azul); color: #fff; }
 .boton svg { width: 1.25rem; height: 1.25rem; flex: none; }
 
 .rejilla-productos {

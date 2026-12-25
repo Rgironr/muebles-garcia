@@ -36,10 +36,12 @@ const destacados = (await getCollection('productos', ({ data }) => data.destacad
   </section>
 
 
-  <section class="garantias contenedor" aria-label="Por qué comprar con nosotros">
-    <p><strong>{NEGOCIO.aniosDeExperiencia} años</strong> vendiendo muebles en {NEGOCIO.ciudad}</p>
-    <p><strong>{NEGOCIO.formasDePago}</strong> para pagar como te convenga</p>
-    <p><strong>Apartado de 1 a 4 meses</strong> y se respeta el precio</p>
+  <section class="garantias-fondo" aria-label="Por qué comprar con nosotros">
+    <div class="garantias contenedor">
+      <p><strong>{NEGOCIO.aniosDeExperiencia} años</strong> vendiendo muebles en {NEGOCIO.ciudad}</p>
+      <p><strong>{NEGOCIO.formasDePago}</strong> para pagar como te convenga</p>
+      <p><strong>Apartado de 1 a 4 meses</strong> y se respeta el precio</p>
+    </div>
   </section>
 
   {destacados.length > 0 && (
@@ -88,12 +90,12 @@ const destacados = (await getCollection('productos', ({ data }) => data.destacad
 </Base>
 
 <style>
-  /* Portada: luz de tarde entrando a la casa. Marfil arriba, ocre abajo, y un resplandor detrás de las casas. */
+  /* Portada: cielo azul arriba (el toldo) y sol mostaza al piso, con un resplandor detrás de las casas. */
   .portada-fondo {
     overflow-x: clip; /* la línea de piso de las casas llega hasta la orilla sin desbordar la página */
     background:
-      radial-gradient(ellipse 55% 60% at 74% 62%, rgba(255, 244, 226, .95) 0%, rgba(255, 244, 226, 0) 70%),
-      linear-gradient(180deg, #FBF7F0 0%, #F3E4CB 48%, #E4C597 100%);
+      radial-gradient(ellipse 50% 55% at 76% 64%, rgba(255, 249, 232, .95) 0%, rgba(255, 249, 232, 0) 70%),
+      linear-gradient(180deg, #CFE3F7 0%, #E9F0F6 38%, #FBE3A8 78%, #F2B53F 100%);
   }
   .portada {
     display: grid; gap: 2.5rem; align-items: end;
@@ -102,7 +104,7 @@ const destacados = (await getCollection('productos', ({ data }) => data.destacad
   @media (min-width: 56rem) { .portada { grid-template-columns: 5fr 7fr; gap: 3rem; } }
   .portada-texto { align-self: center; }
   .portada h1 { font-size: clamp(2.5rem, 6.4vw, 4.25rem); letter-spacing: -0.03em; line-height: 1; max-width: 12ch; }
-  .entrada { font-size: 1.1875rem; color: #4E4A44; max-width: 32ch; margin: 0 0 1.75rem; }
+  .entrada { font-size: 1.1875rem; color: #2D3F5E; max-width: 32ch; margin: 0 0 1.75rem; }
 
   /* Las casas comparten un mismo piso: una calle. */
   .portada-casas {
@@ -114,7 +116,7 @@ const destacados = (await getCollection('productos', ({ data }) => data.destacad
   .puerta :global(.casa)::after {
     content: ''; position: absolute; bottom: -5px; height: 5px;
     left: calc(clamp(.75rem, 3vw, 2rem) / -2 - 1px); right: calc(clamp(.75rem, 3vw, 2rem) / -2 - 1px);
-    background: var(--carbon);
+    background: var(--azul-profundo); border-radius: 3px;
   }
   .portada-casas li:first-child .puerta :global(.casa)::after { left: -1.5rem; }
   .portada-casas li:last-child .puerta :global(.casa)::after { right: -1.5rem; }
@@ -122,10 +124,10 @@ const destacados = (await getCollection('productos', ({ data }) => data.destacad
   .puerta:hover :global(.casa)::after { transform: translateY(6px); }
   .puerta-nombre {
     display: block; margin-top: 1.125rem;
-    font-family: var(--f-display); font-weight: 800; font-size: clamp(1rem, 2.4vw, 1.5rem); line-height: 1.1;
+    font-family: var(--f-display); font-weight: 800; font-size: clamp(1rem, 2.4vw, 1.5rem); line-height: 1.1; color: var(--azul-profundo);
   }
-  .puerta-desc { display: block; color: #5A554E; font-size: .9375rem; margin-top: .25rem; }
-  .puerta:hover .puerta-nombre { text-decoration: underline; text-decoration-color: var(--carbon); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+  .puerta-desc { display: block; color: #3A4C6B; font-size: .9375rem; margin-top: .25rem; }
+  .puerta:hover .puerta-nombre { text-decoration: underline; text-decoration-color: var(--azul); text-decoration-thickness: 3px; text-underline-offset: 5px; }
   @media (max-width: 40rem) {
     .puerta-desc { display: none; }
     .portada-casas { padding-inline: .25rem; }
@@ -136,20 +138,21 @@ const destacados = (await getCollection('productos', ({ data }) => data.destacad
   .portada-casas li { animation: levantar .7s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i) * 140ms + 100ms); }
 
 
-  .garantias { display: grid; gap: .75rem 2rem; margin-top: 2rem; padding-block: 1.25rem; border-bottom: 1px solid var(--linea); }
+  .garantias-fondo { background: var(--azul); }
+  .garantias { display: grid; gap: 1rem 2rem; padding-block: 1.5rem; }
   @media (min-width: 48rem) { .garantias { grid-template-columns: repeat(3, 1fr); } }
-  .garantias p { margin: 0; color: var(--texto-suave); }
-  .garantias strong { display: block; font-family: var(--f-display); font-size: 1.1875rem; color: var(--carbon); }
+  .garantias p { margin: 0; color: #D5E3F7; max-width: 32ch; }
+  .garantias strong { display: block; font-family: var(--f-display); font-size: 1.25rem; color: var(--mostaza); }
 
   .bloque { margin-top: clamp(3.5rem, 8vw, 6rem); }
 
   .pasos { list-style: none; counter-reset: paso; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 1.5rem; }
   @media (min-width: 48rem) { .pasos { grid-template-columns: repeat(3, 1fr); gap: 2rem; } }
-  .pasos li { counter-increment: paso; padding-top: 1rem; border-top: 3px solid var(--ocre); max-width: 34ch; }
-  .pasos li::before { content: counter(paso); display: block; font-family: var(--f-display); font-weight: 800; font-size: 2rem; line-height: 1; color: var(--ocre); margin-bottom: .5rem; }
-  .pasos strong { font-family: var(--f-display); display: block; font-size: 1.125rem; color: var(--carbon); }
+  .pasos li { counter-increment: paso; padding: 1.25rem; background: var(--cielo-suave); border-top: 5px solid var(--mostaza); border-radius: 6px; max-width: 34ch; }
+  .pasos li::before { content: counter(paso); display: block; font-family: var(--f-display); font-weight: 800; font-size: 1.25rem; line-height: 2.25rem; width: 2.25rem; text-align: center; border-radius: 50%; background: var(--azul); color: #fff; margin-bottom: .75rem; }
+  .pasos strong { font-family: var(--f-display); display: block; font-size: 1.125rem; color: var(--azul-profundo); }
 
-  .visitanos-fondo { background: var(--piedra); }
+  .visitanos-fondo { background: var(--cielo); }
   .visitanos { display: grid; gap: 1.5rem; align-items: start; padding-block: clamp(2.5rem, 6vw, 4.5rem); }
   .visitanos-texto { align-self: center; }
   /* Escritorio: texto, foto y mapa en una fila. Tableta: texto y foto arriba, mapa abajo. */
