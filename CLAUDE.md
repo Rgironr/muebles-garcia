@@ -117,7 +117,7 @@ Reglas:
 - [ ] No borrar el registro DNS TXT `google-site-verification` (lo usa Search Console).
 - [ ] **PostHog:** falta el token del proyecto (`phc_…`) y la región (EE. UU. o UE) para activarlo en `POSTHOG` de `src/config.ts`. Mientras esté vacío no se carga nada. Definir si se avisa del uso de analítica en un aviso de privacidad.
 - [ ] Confirmar con Amanda si también aceptan **transferencia** (hoy el sitio dice "efectivo o tarjeta") y si el texto de "14 años" se cambia por "desde 2012" para que no caduque.
-- [ ] Foto real de **Comedores** para la casa de inicio (hoy es un dibujo de ejemplo) y más fotos por producto (detalle de tela, vista lateral).
+- [ ] Más fotos de Comedores por producto (detalle de tela, vista lateral).
 - [ ] Reemplazar las fotos de catálogo ajeno de las cocinas COC-004, COC-005 y COC-006 cuando lleguen propias (ver bitácora).
 - [ ] Revisar el sitio en ancho de tableta (~800 px): fila de casas de inicio y fotos de "Visita la tienda".
 - [ ] Decidir qué hacer con la carpeta `Muebles/` (sin versionar en la raíz del proyecto).

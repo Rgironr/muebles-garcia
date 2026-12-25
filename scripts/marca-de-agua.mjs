@@ -29,7 +29,7 @@ const PESO_MAXIMO = 200 * 1024; // 200 KB (regla del proyecto)
 const PORTADAS = [
   { categoria: 'salas', foto: 'sal-001/sal-001-1.jpg', posicion: 0.45 },
   { categoria: 'recamaras', foto: 'rec-001/rec-001-1.webp', posicion: 0.8 },
-  { categoria: 'comedores', foto: 'com-001/com-001-1.svg', posicion: 0.5 },
+  { categoria: 'comedores', foto: 'com-006/com-006-1.jpg', posicion: 0.5 },
   { categoria: 'cocinas', foto: 'coc-007/coc-007-1.jpg', posicion: 0.5 },
 ];
 const DESTINO_PORTADAS = 'public/img/portadas';
