@@ -13,6 +13,7 @@ Muebles García es una mueblería en Ecatepec con 14 años de experiencia. Vende
 Ya aplicado por Claude desde el navegador de Rafael: categoría adicional "Tienda de sofás" (la descripción nueva fue rechazada, ver abajo). Search Console: indexación solicitada para el inicio y `/salas/`. Logotipo subido (`logos/muebles-garcia/logo-perfil-google.png`, generado con `node scripts/logo-perfil.mjs`). Fotos: fachada (pendiente de revisión), Amanda en la tienda con el comedor y con el sofá (ya estaban). Falta: foto de portada, horario de fin de año y opiniones (ver la actualización de abajo).
 
 Actualización (2026-12-25, segunda tanda):
+- (Actualización posterior, 2026-12-25: el producto "Comedor N" de $7,990 se renombró a "Comedor Florencia" y se agregó "Comedor N" de $15,500 (COM-007). Hoy son 9 productos.)
 - Productos subidos (8, con foto, precio y enlace a la ficha): Sala Alondra, Sala Hiromy, Sofá Cama Dereck, Recámara Audio, Recámara Renata, Comedor Cerchas, Comedor N y Cocina Marruecos. Categorías del perfil: Salas, Recámaras, Comedores y Cocinas integrales.
 - Atributos: tarjetas de crédito y débito (sí), solo efectivo (no), entrega a domicilio (sí), compra en tienda (sí). Las marcas de tarjeta y la transferencia no se marcaron por no estar confirmadas.
 - Chat: WhatsApp como chat principal (`https://wa.me/525591439289`).
