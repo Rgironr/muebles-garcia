@@ -10,7 +10,15 @@ Muebles García es una mueblería en Ecatepec con 14 años de experiencia. Vende
 
 ## Estado (2026-12-25)
 
-Ya aplicado por Claude desde el navegador de Rafael: descripción nueva y categoría adicional "Tienda de sofás" (ambas en revisión de Google, hasta 10 minutos). Search Console: indexación solicitada para el inicio y `/salas/`. Logotipo subido (`logos/muebles-garcia/logo-perfil-google.png`, generado con `node scripts/logo-perfil.mjs`). Fotos: fachada (pendiente de revisión), Amanda en la tienda con el comedor y con el sofá (ya estaban). Falta: foto de portada, productos, atributos, chat, horario de fin de año y opiniones.
+Ya aplicado por Claude desde el navegador de Rafael: categoría adicional "Tienda de sofás" (la descripción nueva fue rechazada, ver abajo). Search Console: indexación solicitada para el inicio y `/salas/`. Logotipo subido (`logos/muebles-garcia/logo-perfil-google.png`, generado con `node scripts/logo-perfil.mjs`). Fotos: fachada (pendiente de revisión), Amanda en la tienda con el comedor y con el sofá (ya estaban). Falta: foto de portada, horario de fin de año y opiniones (ver la actualización de abajo).
+
+Actualización (2026-12-25, segunda tanda):
+- Productos subidos (8, con foto, precio y enlace a la ficha): Sala Alondra, Sala Hiromy, Sofá Cama Dereck, Recámara Audio, Recámara Renata, Comedor Cerchas, Comedor N y Cocina Marruecos. Categorías del perfil: Salas, Recámaras, Comedores y Cocinas integrales.
+- Atributos: tarjetas de crédito y débito (sí), solo efectivo (no), entrega a domicilio (sí), compra en tienda (sí). Las marcas de tarjeta y la transferencia no se marcaron por no estar confirmadas.
+- Chat: WhatsApp como chat principal (`https://wa.me/525591439289`).
+- **Problema:** Google marcó la descripción nueva como "NO APROBADO" y avisa que desactivó las publicaciones del perfil por cambios que infringen sus políticas. Sigue la descripción vieja. Revisar el motivo en el perfil y reintentar.
+- Horario corregido con el del sitio (lunes a viernes 10:00–19:00; sábado y domingo 10:00–16:00). Google lo tenía en 20:00 entre semana, sábado hasta las 20:00 y domingo hasta las 16:30. Pendiente de revisión de Google.
+- Falta: foto de portada, horario de fin de año, redes sociales y opiniones.
 
 ## Categorías
 
