@@ -8,10 +8,15 @@ Muebles García es una mueblería en Ecatepec con 14 años de experiencia. Vende
 
 > Si Amanda confirma que fabrican sus muebles, agregar: "Somos fabricantes." (lo dice su página de Facebook, pero no está confirmado).
 
+## Estado (2026-12-25)
+
+Ya aplicado por Claude desde el navegador de Rafael: descripción nueva y categoría adicional "Tienda de sofás" (ambas en revisión de Google, hasta 10 minutos). Search Console: indexación solicitada para el inicio y `/salas/`. Falta: fotos, productos, atributos, chat, horario de fin de año y opiniones.
+
 ## Categorías
 
 - Principal: Tienda de muebles (ya está).
-- Adicionales (solo las que apliquen): Tienda de sofás, Tienda de cocinas, Tienda de muebles de dormitorio, Tienda de colchones.
+- Adicional ya puesta: Tienda de sofás.
+- Google no tiene una categoría para cocinas integrales que encaje (se probaron "Tienda de cocinas", "cocinas integrales" y "Tienda de muebles de cocina"). Opciones a revisar a mano: dormitorio o colchones, si venden.
 
 ## Atributos y datos que faltan
 
