@@ -27,6 +27,8 @@ export const NEGOCIO = {
   zonaEnvios: 'Envío a domicilio sin costo en un radio de 5 km; para distancias mayores, consúltanos la tarifa',
   // Ubicación de la tienda física: 19°36'11.9"N 98°59'27.8"W.
   ubicacion: { lat: 19.603306, lng: -98.991056 },
+  // Ficha de la tienda en Google Maps / Perfil de Negocio (abre la ficha con opiniones).
+  perfilGoogle: 'https://www.google.com/maps?cid=14108892436364360393',
   // Datos de confianza (confirmados por Amanda, 2026-12-24).
   aniosDeExperiencia: 14,
   formasDePago: 'Efectivo o tarjeta',

@@ -18,14 +18,14 @@ interface Props {
 }
 const {
   titulo,
-  descripcion = `Mueblería en ${NEGOCIO.ciudad}, Edo. Méx.: salas, recámaras, comedores y cocinas integrales con precio. Mira los modelos y pide el tuyo por WhatsApp. Envío a domicilio.`,
+  descripcion = `Mueblería en ${NEGOCIO.ciudad}: salas, recámaras, comedores y cocinas con precio. Envío gratis a 5 km, apartado de 1 a 4 meses y pago con tarjeta. Pide por WhatsApp.`,
   imagen = urlImagen('/img/og-inicio.jpg'),
   imagenAlt = `${NEGOCIO.nombre}, mueblería en ${NEGOCIO.ciudad}`,
   tipo = 'website',
   precio,
   jsonLd = [],
 } = Astro.props;
-const tituloCompleto = titulo ? `${titulo} | ${NEGOCIO.nombre}` : `${NEGOCIO.nombre} | Mueblería en ${NEGOCIO.ciudad}, Edo. Méx.`;
+const tituloCompleto = titulo ? `${titulo} | ${NEGOCIO.nombre}` : `${NEGOCIO.nombre} | Salas, recámaras y comedores en ${NEGOCIO.ciudad}`;
 const ruta = Astro.url.pathname;
 const canonica = new URL(ruta, Astro.site).href;
 const imagenOg = new URL(imagen, Astro.site).href;
@@ -104,7 +104,7 @@ const datos = jsonLd.filter(Boolean);
         <h2 class="pie-titulo">Visítanos</h2>
         <p>{NEGOCIO.direccion}<br />{NEGOCIO.referencias}</p>
         <p>{NEGOCIO.horario.map((h, i) => <>{i > 0 && <br />}{h}</>)}</p>
-        <p><a href={enlaceComoLlegar()} target="_blank" rel="noopener">Cómo llegar en Google Maps</a></p>
+        <p><a href={enlaceComoLlegar()} target="_blank" rel="noopener">Cómo llegar en Google Maps</a><br /><a href={NEGOCIO.perfilGoogle} target="_blank" rel="noopener">Ver opiniones en Google</a></p>
       </div>
       <div>
         <h2 class="pie-titulo">Escríbenos</h2>

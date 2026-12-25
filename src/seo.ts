@@ -30,7 +30,8 @@ export function tiendaLd() {
       addressCountry: 'MX',
     },
     geo: { '@type': 'GeoCoordinates', latitude: lat, longitude: lng },
-    hasMap: `https://www.google.com/maps?q=${lat},${lng}`,
+    hasMap: NEGOCIO.perfilGoogle,
+    sameAs: [NEGOCIO.perfilGoogle],
     openingHoursSpecification: NEGOCIO.horarioSeo.map((h) => ({
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: h.dias,

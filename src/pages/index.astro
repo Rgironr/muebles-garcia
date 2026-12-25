@@ -16,7 +16,7 @@ const destacados = (await getCollection('productos', ({ data }) => data.destacad
     <div class="portada contenedor">
       <div class="portada-texto">
         <h1>Muebles con precio a la vista, entregados en tu casa</h1>
-        <p class="entrada">Salas, recámaras, comedores y cocinas. Elige tu modelo, pregúntanos por WhatsApp y te lo llevamos. Envío sin costo a 5 km a la redonda de la tienda en Ecatepec.</p>
+        <p class="entrada">Mueblería en Ecatepec con salas, recámaras, comedores y cocinas. Elige tu modelo, pregúntanos por WhatsApp y te lo llevamos. Envío sin costo a 5 km a la redonda de la tienda en Ecatepec.</p>
         <a class="boton boton-whatsapp" href={enlaceWhatsApp('Hola, vi su sitio web y quiero información sobre sus muebles.')} target="_blank" rel="noopener">
           <IconoWhatsApp /> Preguntar por WhatsApp
         </a>
@@ -60,6 +60,36 @@ const destacados = (await getCollection('productos', ({ data }) => data.destacad
       <li><strong>Escríbenos por WhatsApp</strong> desde el producto. Te mandamos más fotos y resolvemos tus dudas.</li>
       <li><strong>Te lo llevamos</strong> a tu casa, o pasa a verlo a la tienda.</li>
     </ol>
+  </section>
+
+  <section class="contenedor bloque" aria-labelledby="preguntas">
+    <h2 id="preguntas">Preguntas frecuentes</h2>
+    <div class="preguntas">
+      <details>
+        <summary>¿Hacen envíos a domicilio?</summary>
+        <p>Sí. El envío es gratis a 5 km a la redonda de la tienda en {NEGOCIO.ciudad}. Si vives más lejos, te decimos la tarifa por WhatsApp.</p>
+      </details>
+      <details>
+        <summary>¿Se puede apartar un mueble?</summary>
+        <p>Sí. Puedes apartarlo de 1 a 4 meses y te respetamos el precio. En las salas publicamos el precio de contado y el de apartado.</p>
+      </details>
+      <details>
+        <summary>¿Cómo puedo pagar?</summary>
+        <p>En efectivo o con tarjeta.</p>
+      </details>
+      <details>
+        <summary>¿Cuál es el horario de la tienda?</summary>
+        <p>{NEGOCIO.horario.map((h, i) => <>{i > 0 && <br />}{h}</>)}</p>
+      </details>
+      <details>
+        <summary>¿Dónde están?</summary>
+        <p>{NEGOCIO.direccion} {NEGOCIO.referencias}</p>
+      </details>
+      <details>
+        <summary>¿Cómo hago mi pedido?</summary>
+        <p>Elige el mueble en el catálogo y toca «Pedir por WhatsApp». Te mandamos más fotos, resolvemos tus dudas y coordinamos la entrega.</p>
+      </details>
+    </div>
   </section>
 
   <section class="visitanos-fondo bloque" id="ubicacion">
@@ -151,6 +181,14 @@ const destacados = (await getCollection('productos', ({ data }) => data.destacad
   .pasos li { counter-increment: paso; padding: 1.25rem; background: var(--cielo-suave); border-top: 5px solid var(--mostaza); border-radius: 6px; max-width: 34ch; }
   .pasos li::before { content: counter(paso); display: block; font-family: var(--f-display); font-weight: 800; font-size: 1.25rem; line-height: 2.25rem; width: 2.25rem; text-align: center; border-radius: 50%; background: var(--azul); color: #fff; margin-bottom: .75rem; }
   .pasos strong { font-family: var(--f-display); display: block; font-size: 1.125rem; color: var(--azul-profundo); }
+
+  .preguntas { margin-top: 1.25rem; max-width: 46rem; border-top: 1px solid var(--linea); }
+  .preguntas details { border-bottom: 1px solid var(--linea); }
+  .preguntas summary { cursor: pointer; padding: 1rem 2rem 1rem 0; font-family: var(--f-display); font-weight: 700; font-size: 1.125rem; color: var(--azul-profundo); list-style: none; position: relative; }
+  .preguntas summary::-webkit-details-marker { display: none; }
+  .preguntas summary::after { content: '+'; position: absolute; right: .25rem; top: .75rem; font-size: 1.5rem; line-height: 1.2; color: var(--azul); }
+  .preguntas details[open] summary::after { content: '\2212'; }
+  .preguntas details p { margin: 0 0 1rem; max-width: 60ch; color: var(--texto-suave); }
 
   .visitanos-fondo { background: var(--cielo); }
   .visitanos { display: grid; gap: 1.5rem; align-items: start; padding-block: clamp(2.5rem, 6vw, 4.5rem); }

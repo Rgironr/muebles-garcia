@@ -1,0 +1,17 @@
+# Productos dados de baja: llevan a su categoría para no dar error 404 (Google todavía los tiene indexados).
+/comedores/com-001  /comedores/  301
+/comedores/com-001/ /comedores/  301
+/comedores/com-002  /comedores/  301
+/comedores/com-002/ /comedores/  301
+/comedores/com-003  /comedores/  301
+/comedores/com-003/ /comedores/  301
+/comedores/com-005  /comedores/  301
+/comedores/com-005/ /comedores/  301
+/cocinas/coc-001    /cocinas/    301
+/cocinas/coc-001/   /cocinas/    301
+/cocinas/coc-002    /cocinas/    301
+/cocinas/coc-002/   /cocinas/    301
+/cocinas/coc-003    /cocinas/    301
+/cocinas/coc-003/   /cocinas/    301
+/recamaras/rec-003  /recamaras/  301
+/recamaras/rec-003/ /recamaras/  301
